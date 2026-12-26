@@ -1,0 +1,359 @@
+/* Local Fonts */
+@font-face {
+  font-family: "Young Serif";
+  src: url("./assets/fonts/young-serif/YoungSerif-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("./assets/fonts/outfit/static/Outfit-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("./assets/fonts/outfit/static/Outfit-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("./assets/fonts/outfit/static/Outfit-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Design Tokens */
+:root {
+  --white: hsl(0, 0%, 100%);
+
+  --stone-100: hsl(30, 54%, 90%);
+  --stone-150: hsl(30, 18%, 87%);
+  --stone-600: hsl(30, 10%, 34%);
+  --stone-900: hsl(24, 5%, 18%);
+
+  --brown-800: hsl(14, 45%, 36%);
+
+  --rose-800: hsl(332, 51%, 32%);
+  --rose-50: hsl(330, 100%, 98%);
+
+  --font-serif: "Young Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Accessibility Utility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Base / Mobile-First Layout */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--stone-600);
+  background-color: var(--white);
+}
+
+.page {
+  flex: 1;
+  width: 100%;
+}
+
+.recipe-card {
+  width: 100%;
+  background-color: var(--white);
+}
+
+.recipe-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1312 / 600;
+  object-fit: cover;
+}
+
+.recipe-content {
+  padding: 2.5rem 2rem;
+}
+
+/* Header */
+.recipe-header h1 {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--stone-900);
+  margin-bottom: 1.5rem;
+}
+
+.recipe-intro {
+  color: var(--stone-600);
+}
+
+/* Preparation Time Callout */
+.prep-time {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background-color: var(--rose-50);
+  border-radius: 0.75rem;
+}
+
+.prep-time-title {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--rose-800);
+  margin-bottom: 1rem;
+}
+
+/* Shared Recipe Sections */
+.recipe-section {
+  margin-top: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--stone-150);
+}
+
+.recipe-nutrition {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--brown-800);
+  margin-bottom: 1.5rem;
+}
+
+/* Custom Bullet Lists (Preparation Time & Ingredients) */
+.bullet-list {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bullet-list li {
+  position: relative;
+  padding-left: 2.5rem;
+}
+
+.bullet-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.prep-time-list li::before {
+  background-color: var(--rose-800);
+}
+
+.ingredients-list li::before {
+  background-color: var(--brown-800);
+}
+
+/* Numbered Instructions List */
+.instructions-list {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: recipe-step;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.instructions-list li {
+  position: relative;
+  padding-left: 2.5rem;
+  counter-increment: recipe-step;
+}
+
+.instructions-list li::before {
+  content: counter(recipe-step) ".";
+  position: absolute;
+  left: 0.5rem;
+  top: 0;
+  font-weight: 700;
+  color: var(--brown-800);
+}
+
+.recipe-card strong {
+  font-weight: 700;
+  color: var(--stone-600);
+}
+
+/* Nutrition Table */
+.nutrition-intro {
+  margin-bottom: 0.75rem;
+}
+
+.nutrition-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.nutrition-table tr {
+  border-bottom: 1px solid var(--stone-150);
+}
+
+.nutrition-table tr:last-child {
+  border-bottom: none;
+}
+
+.nutrition-table th,
+.nutrition-table td {
+  width: 50%;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  vertical-align: middle;
+}
+
+.nutrition-table th {
+  font-weight: 400;
+  text-align: left;
+  color: var(--stone-600);
+  padding-left: 2rem;
+  padding-right: 0.5rem;
+}
+
+.nutrition-table td {
+  font-weight: 700;
+  color: var(--brown-800);
+  padding-left: 0.5rem;
+  padding-right: 2rem;
+}
+
+.nutrition-table tr:last-child th,
+.nutrition-table tr:last-child td {
+  padding-bottom: 0;
+}
+
+/* Footer Attribution */
+.attribution {
+  padding: 1rem;
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--stone-600);
+}
+
+.attribution a {
+  color: var(--brown-800);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.attribution a:hover,
+.attribution a:focus-visible {
+  color: var(--rose-800);
+}
+
+/* Narrow Mobile Safety (320px) */
+@media (max-width: 22rem) {
+  .recipe-content {
+    padding: 2rem 1.25rem;
+  }
+
+  .recipe-header h1 {
+    font-size: 2rem;
+  }
+
+  .nutrition-table th {
+    padding-left: 1rem;
+  }
+
+  .nutrition-table td {
+    padding-right: 1rem;
+  }
+}
+
+/* Tablet & Desktop Layout */
+@media (min-width: 48rem) {
+  body {
+    background-color: var(--stone-100);
+  }
+
+  .page {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 7.75rem 1.5rem 5rem;
+  }
+
+  .recipe-card {
+    max-width: 46rem;
+    padding: 2.5rem;
+    border-radius: 1.5rem;
+  }
+
+  .recipe-image {
+    border-radius: 0.75rem;
+  }
+
+  .recipe-content {
+    padding: 2.5rem 0 0;
+  }
+
+  .recipe-header h1 {
+    font-size: 2.5rem;
+  }
+
+  .prep-time {
+    padding: 1.75rem;
+  }
+
+  .attribution {
+    padding: 0 1.5rem 2rem;
+  }
+}
